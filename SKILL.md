@@ -1,6 +1,6 @@
 ---
 name: okanagan-painting-style
-description: Grandpa Bill's Okanagan painting styles in one skill — (1) OK-primitive thick palette-knife impasto at dusk/wildfire light, (2) Okanagan-realist smooth pastel after Summerland's Irvine Adams, (3) post-realist spare watercolour after Toni Onley. Use whenever Bill asks to turn a photo into a painting, edit a painting, brief an AI image tool, compare against Adams or Onley, or recompose an Okanagan scene (Giant's Head, Okanagan Lake, Summerland, Penticton benches) to a ratio with the rule of thirds.
+description: Grandpa Bill's Okanagan painting styles in one skill — (1) OK-primitive thick palette-knife impasto at dusk/wildfire light, (2) Okanagan-realist smooth pastel after Summerland's Irvine Adams, (3) post-realist spare watercolour after Toni Onley. Use whenever Bill asks to turn a photo into a painting, edit a painting, brief an AI image tool, compare against Adams or Onley, or compose a photo: find focal points, ask which to use, pick a canvas ratio, and crop to the rule of thirds. Covers Giant's Head, Okanagan Lake, Summerland and the Penticton benches.
 ---
 
 # Okanagan painting styles
@@ -25,7 +25,33 @@ Read the chosen style's reference file before starting.
 - Post-realist: less than the photo. A few washes, white paper, a couple of marks.
 - Good chain for the post-realist: realist pass first (fixes geography), then watercolour.
 
-## 2. Geography rules (all styles)
+## 2. Compose first (all styles)
+
+Before painting, run the photo through `scripts/compose.py`. Stop and ask at each ★.
+
+1. **Find focal points.** `python3 scripts/compose.py find photo.jpg --out work/`
+   It finds 2–4 candidates (stand-out shapes and bright glows) and saves
+   `work/focal_candidates.jpg` with numbered circles.
+   ★ Show that preview. Ask which number to build the painting around.
+   Bill can also point to something else; then use `--xy x,y` in full-size pixels.
+   Known landmarks (Giant's Head) beat any score: if it's in the photo and not circled, offer it.
+2. **Rank canvas ratios.** `python3 scripts/compose.py ratios photo.jpg --point N --out work/`
+   It tests 1:1, 4:5, 3:4, 2:3, 1.6:1, golden 10:6.161 and 2:1 (landscape and portrait),
+   and saves the top two side by side with a thirds grid (`work/ratio_options.jpg`).
+   ★ Show it, list the top 3–5 with canvas sizes, and ask which ratio.
+3. **Crop.** `python3 scripts/compose.py crop photo.jpg --point N --ratio golden --out work/`
+   (add `--portrait`, or `--third 2,2` to choose which thirds point).
+   It writes `work/composed.jpg` at full resolution plus a grid preview.
+   If it warns that the crop keeps too little, try another ratio or thirds point.
+4. **Paint** `work/composed.jpg` in the chosen style.
+   Geography fixes that need the full scene (moving a tree, adding fire behind a ridge) come
+   before the crop; run them on the photo, then compose.
+
+Ratio guide: wide subjects (skyline, lake, smoke plume) suit 2:1 or golden; tall ones
+(pine, fire column) suit 4:5 or 3:4 portrait; one strong subject suits 1:1.
+Bill's 10:6.161 is 1.623:1, almost exactly the golden ratio.
+
+## 3. Geography rules (all styles)
 
 Truth to place beats drama. Bill knows the terrain and corrects it precisely.
 
@@ -43,17 +69,17 @@ Truth to place beats drama. Bill knows the terrain and corrects it precisely.
 - **Aerial perspective:** distant ranges are lighter and bluer than the foreground.
 - Say when a placement is estimated, and offer the nudge.
 
-## 3. Working method (all styles)
+## 4. Working method (all styles)
 
 - Run each edit from the clean source, not stacked on earlier edits.
 - Look before sending: a half-size preview plus a 2–3× crop of the focal area.
   Check for specks, halos, seams, rectangular mask edges, and landmarks blocked by trees.
 - Borrow texture from a nearby area of the same material; never invent it.
 - Mask anything in front (roofs, trees) so nothing behind shows through.
-- Compose to Bill's standard crops (10:6.161 or 1.6:1) with the focal point on a thirds
-  intersection. Move a framing element in the scene rather than crop it off.
+- Compose with `scripts/compose.py` (section 2). Move a framing element in the scene
+  rather than crop it off.
 
-## 4. Files and house style
+## 5. Files and house style
 
 - Name versions `Scene_Style_vN.jpg`, e.g. `Summerland_Wild_Fire_Onley_style_v1.jpg`.
 - Paintings and photos: JPEG, quality 95. Drawings or transparency: PNG.
@@ -64,17 +90,18 @@ Truth to place beats drama. Bill knows the terrain and corrects it precisely.
 - When painting after a named artist, caption it "in the style of", never as their work,
   and never add their signature.
 
-## 5. Printing (from research, Dec 2026)
+## 6. Printing (from research, Dec 2026)
 
 - Textured "elevated" print is the best option for the impasto style:
   Arius Technology / Alta studio in Richmond, BC, or FinerWorks online (0.1–0.5 mm relief).
   Ask for brushstroke-based relief, not brightness-based.
 - Printing for the realist and post-realist styles hasn't been researched yet.
 
-## 6. Contents
+## 7. Contents
 
 ```
-scripts/   impasto.py, scene_tools.py          (style 1)
+scripts/   compose.py                           (all styles: focal points, ratio, thirds crop)
+           impasto.py, scene_tools.py          (style 1)
            realist_tools.py, example_summerland_wildfire.py  (style 2)
            watercolour.py                       (style 3)
 assets/    giants_head_outline.json (example images kept private)

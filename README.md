@@ -17,13 +17,20 @@ The skill carries hard-won geography rules:
 - An east wind pushes smoke across the lake toward the viewer.
 - The glacial benches stay level, and are orchards and vineyards, not forest.
 
-It also composes to the rule of thirds and checks its work before handing it over.
+## Composing first
+
+`scripts/compose.py` sets up the painting before any paint goes on:
+1. Finds 2–4 likely focal points and shows them numbered.
+2. You pick one.
+3. Ranks seven canvas ratios (1:1 to 2:1, including the golden ratio) and shows the top two.
+4. Crops at full resolution with your focal point on a rule-of-thirds intersection.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | Pick a style, shared rules, house style |
+| `SKILL.md` | Pick a style, compose, shared rules, house style |
+| `scripts/compose.py` | Find focal points, rank canvas ratios, crop to thirds |
 | `references/` | One guide per style, plus lessons learned on the realist style |
 | `scripts/impasto.py`, `scene_tools.py` | Style 1 tools |
 | `scripts/realist_tools.py`, `example_summerland_wildfire.py` | Style 2 tools |
